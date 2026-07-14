@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Produk | NeoStore</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Analytics (Dummy) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DUMMY12345"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-DUMMY12345');
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">Neo<span>Store</span></div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="products.html">Produk</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Kategori &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html?cat=Cleanser">Cleanser</a></li>
+                            <li><a href="products.html?cat=Serum">Serum</a></li>
+                            <li><a href="products.html?cat=Moisturizer">Moisturizer</a></li>
+                            <li><a href="products.html?cat=Protection">Protection</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="index.html#about">Tentang Kami</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                    <li><a href="admin.html" id="adminNavLink" style="display:none;">Admin</a></li>
+                    <li><a href="orders.html" id="ordersNavLink" style="display:none;">Pesanan Saya</a></li>
+                    <li><a href="login.html" id="authNavLink">Masuk</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <div class="cart-container" id="cartBtn">
+                    <span class="icon">&#128722;</span>
+                    <span id="cartBadge" class="badge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Katalog Lengkap</h2>
+
+        <div class="filter-bar">
+            <input type="text" id="searchInput" placeholder="Cari produk berdasarkan nama...">
+            <select id="catFilter"></select>
+            <div class="price-filter">
+                <label for="priceRange" style="font-size:13px; white-space:nowrap;">Maks Harga:</label>
+                <input type="range" id="priceRange" min="50000" max="200000" step="5000" value="200000">
+                <span id="priceRangeLabel">Rp 200.000</span>
+            </div>
+        </div>
+
+        <div id="allProducts" class="product-grid"></div>
+    </main>
+
+    <footer>
+        <div class="container footer-clean">
+            <div class="footer-brand">
+                <div class="logo">Neo<span>Store</span></div>
+                <p>Destinasi terpercaya untuk produk skincare premium. Kami hadir untuk membantu Anda meraih kulit sehat dan glowing setiap hari.</p>
+            </div>
+            <div class="footer-contact">
+                <div class="contact-item"><span>&#128205;</span> Jl. Kecantikan No. 123, Bandung</div>
+                <div class="contact-item"><span>&#128222;</span> 0896-8830-****</div>
+                <div class="contact-item"><span>&#9993;&#65039;</span> support@neostore.id</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NeoStore Official. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="cartItems" class="cart-body"></div>
+            <div class="modal-footer">
+                <div class="total-info">Total: <span id="cartTotal">Rp 0</span></div>
+                <a href="checkout.html" class="btn-checkout" style="display:block; text-align:center; background:var(--orange); color:white; padding:12px; border-radius:5px; margin-top:10px;">Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Produk ditambahkan!</div>
+    <script src="js/script.js"></script>
+</body>
+</html>

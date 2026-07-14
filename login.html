@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk / Daftar | NeoStore</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Analytics (Dummy) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DUMMY12345"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-DUMMY12345');
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">Neo<span>Store</span></div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="products.html">Produk</a></li>
+                    <li><a href="index.html#about">Tentang Kami</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                    <li><a href="admin.html" id="adminNavLink" style="display:none;">Admin</a></li>
+                    <li><a href="orders.html" id="ordersNavLink" style="display:none;">Pesanan Saya</a></li>
+                    <li><a href="login.html" id="authNavLink">Masuk</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <div class="cart-container" id="cartBtn">
+                    <span class="icon">&#128722;</span>
+                    <span id="cartBadge" class="badge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Akun Saya</h2>
+
+        <div class="auth-wrapper">
+            <div class="auth-box">
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Masuk</button>
+                    <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Daftar Akun</button>
+                </div>
+
+                <!-- FORM LOGIN -->
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" placeholder="email@contoh.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Password">
+                    </div>
+                    <p id="loginMessage" class="auth-message"></p>
+                    <button type="submit" class="btn-orange-large" style="width:100%;">Masuk</button>
+                    <p class="auth-hint">Akun admin demo: <strong>admin@neostore.id</strong> / <strong>admin123</strong></p>
+                </form>
+
+                <!-- FORM DAFTAR -->
+                <form id="registerForm" novalidate style="display:none;">
+                    <div class="form-group">
+                        <label for="regName">Nama Lengkap</label>
+                        <input type="text" id="regName" placeholder="Nama Anda">
+                    </div>
+                    <div class="form-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="email@contoh.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Minimal 6 karakter">
+                    </div>
+                    <p id="registerMessage" class="auth-message"></p>
+                    <button type="submit" class="btn-orange-large" style="width:100%;">Daftar sebagai Customer</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-clean">
+            <div class="footer-brand">
+                <div class="logo">Neo<span>Store</span></div>
+                <p>Destinasi terpercaya untuk produk skincare premium. Kami hadir untuk membantu Anda meraih kulit sehat dan glowing setiap hari.</p>
+            </div>
+            <div class="footer-contact">
+                <div class="contact-item"><span>&#128205;</span> Jl. Kecantikan No. 123, Bandung</div>
+                <div class="contact-item"><span>&#128222;</span> 0896-8830-****</div>
+                <div class="contact-item"><span>&#9993;&#65039;</span> support@neostore.id</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NeoStore Official. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="cartItems" class="cart-body"></div>
+            <div class="modal-footer">
+                <div class="total-info">Total: <span id="cartTotal">Rp 0</span></div>
+                <a href="checkout.html" class="btn-checkout" style="display:block; text-align:center; background:var(--orange); color:white; padding:12px; border-radius:5px; margin-top:10px;">Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Produk ditambahkan!</div>
+    <script src="js/script.js"></script>
+    <script>
+        function switchAuthTab(tab) {
+            const isLogin = tab === 'login';
+            document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('tabLogin').classList.toggle('active', isLogin);
+            document.getElementById('tabRegister').classList.toggle('active', !isLogin);
+            document.getElementById('loginMessage').textContent = '';
+            document.getElementById('registerMessage').textContent = '';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const msgEl = document.getElementById('loginMessage');
+
+            if (!email || !password) {
+                msgEl.textContent = 'Email dan password wajib diisi.';
+                msgEl.classList.remove('success');
+                return;
+            }
+
+            const result = loginUser(email, password);
+            if (!result.success) {
+                msgEl.textContent = result.message;
+                msgEl.classList.remove('success');
+                return;
+            }
+
+            msgEl.textContent = 'Berhasil masuk! Mengalihkan...';
+            msgEl.classList.add('success');
+            trackEvent('login', { method: result.user.role });
+
+            setTimeout(() => {
+                window.location.href = (result.user.role === 'admin') ? 'admin.html' : 'products.html';
+            }, 700);
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const msgEl = document.getElementById('registerMessage');
+
+            if (!name || !email || !password) {
+                msgEl.textContent = 'Semua kolom wajib diisi.';
+                msgEl.classList.remove('success');
+                return;
+            }
+            if (password.length < 6) {
+                msgEl.textContent = 'Password minimal 6 karakter.';
+                msgEl.classList.remove('success');
+                return;
+            }
+
+            const result = registerCustomer(name, email, password);
+            if (!result.success) {
+                msgEl.textContent = result.message;
+                msgEl.classList.remove('success');
+                return;
+            }
+
+            loginUser(email, password);
+            msgEl.textContent = 'Pendaftaran berhasil! Mengalihkan...';
+            msgEl.classList.add('success');
+            trackEvent('sign_up', { method: 'customer' });
+
+            setTimeout(() => { window.location.href = 'products.html'; }, 700);
+        });
+
+        // Jika sudah login, tampilkan info alih-alih form
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = getCurrentUser();
+            if (user) {
+                document.querySelector('.auth-box').innerHTML = `
+                    <p style="text-align:center; padding: 20px 0;">
+                        Anda sudah masuk sebagai <strong>${user.name}</strong> (${user.role === 'admin' ? 'Admin' : 'Customer'}).
+                    </p>
+                    <a href="${user.role === 'admin' ? 'admin.html' : 'products.html'}" class="btn-orange-large" style="display:block; text-align:center; text-decoration:none;">
+                        ${user.role === 'admin' ? 'Ke Dashboard Admin' : 'Belanja Sekarang'}
+                    </a>
+                    <button type="button" class="btn-add" style="margin-top:12px;" onclick="logoutUser()">Keluar</button>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+z<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoStore | Skincare Solution</title>
+    <meta name="description" content="NeoStore - Toko skincare online terpercaya dengan produk berkualitas untuk kulit sehat dan glowing.">
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Analytics (Dummy) -->
+    <!-- Metrik yang dipantau: bounce rate, conversion rate, add_to_cart rate,
+         begin_checkout rate, purchase value, traffic source -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DUMMY12345"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-DUMMY12345');
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container navbar">
+            <div class="logo">Neo<span>Store</span></div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="products.html">Produk</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Kategori &#9662;</a>
+                        <ul class="dropdown-content">
+                            <li><a href="products.html?cat=Cleanser">Cleanser</a></li>
+                            <li><a href="products.html?cat=Serum">Serum</a></li>
+                            <li><a href="products.html?cat=Moisturizer">Moisturizer</a></li>
+                            <li><a href="products.html?cat=Protection">Protection</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                    <li><a href="admin.html" id="adminNavLink" style="display:none;">Admin</a></li>
+                    <li><a href="orders.html" id="ordersNavLink" style="display:none;">Pesanan Saya</a></li>
+                    <li><a href="login.html" id="authNavLink">Masuk</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <div class="cart-container" id="cartBtn">
+                    <span class="icon">&#128722;</span>
+                    <span id="cartBadge" class="badge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Selamat Datang di NeoStore</h1>
+                <p>Rahasia kulit sehat dan glowing dimulai dari sini.</p><br>
+                <a href="products.html" class="btn-orange">Lihat Produk</a>
+            </div>
+        </section>
+
+        <section class="container">
+            <h2 class="section-title">Produk Unggulan</h2>
+            <div id="featuredProducts" class="product-grid"></div>
+        </section>
+
+        <section class="container" id="about" style="margin: 60px 0;">
+            <h2 class="section-title">Tentang NeoStore</h2>
+            <p style="max-width: 800px; margin: 0 auto 20px; text-align: center; line-height: 1.8; color: #555;">
+                NeoStore adalah brand skincare lokal yang hadir untuk membantu setiap orang
+                meraih kulit sehat dengan produk berkualitas, harga terjangkau, dan formula
+                yang aman digunakan setiap hari. Kami bekerja sama dengan dermatologis untuk
+                memastikan setiap produk teruji secara klinis sebelum sampai ke tangan Anda.
+            </p>
+            <div class="product-grid" style="grid-template-columns: repeat(auto-fill, minmax(200px,1fr));">
+                <div class="card" style="text-align:center; padding: 25px;">
+                    <h3>&#10003; Produk Teruji</h3>
+                    <p style="font-size:13px; color:#777;">Sudah melalui uji dermatologi</p>
+                </div>
+                <div class="card" style="text-align:center; padding: 25px;">
+                    <h3>&#128666; Gratis Ongkir</h3>
+                    <p style="font-size:13px; color:#777;">Untuk pembelian di atas Rp200.000</p>
+                </div>
+                <div class="card" style="text-align:center; padding: 25px;">
+                    <h3>&#128274; Pembayaran Aman</h3>
+                    <p style="font-size:13px; color:#777;">Terintegrasi payment gateway</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-clean">
+            <div class="footer-brand">
+                <div class="logo">Neo<span>Store</span></div>
+                <p>Destinasi terpercaya untuk produk skincare premium. Kami hadir untuk membantu Anda meraih kulit sehat dan glowing setiap hari.</p>
+            </div>
+            <div class="footer-contact">
+                <div class="contact-item"><span>&#128205;</span> Jl. Kecantikan No. 123, Bandung</div>
+                <div class="contact-item"><span>&#128222;</span> 0896-8830-****</div>
+                <div class="contact-item"><span>&#9993;&#65039;</span> support@neostore.id</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NeoStore Official. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="cartItems" class="cart-body"></div>
+            <div class="modal-footer">
+                <div class="total-info">Total: <span id="cartTotal">Rp 0</span></div>
+                <a href="checkout.html" class="btn-checkout" style="display:block; text-align:center; background:var(--orange); color:white; padding:12px; border-radius:5px; margin-top:10px;">Checkout</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Produk ditambahkan!</div>
+    <script src="js/script.js"></script>
+</body>
+</html>
+

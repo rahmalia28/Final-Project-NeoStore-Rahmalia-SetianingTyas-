@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | NeoStore</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Google Analytics (Dummy) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DUMMY12345"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-DUMMY12345');
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">Neo<span>Store</span></div>
+            <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">
+                <span></span><span></span><span></span>
+            </button>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="products.html">Produk</a></li>
+                    <li><a href="checkout.html">Checkout</a></li>
+                    <li><a href="admin.html" id="adminNavLink" style="display:none;">Admin</a></li>
+                    <li><a href="orders.html" id="ordersNavLink" style="display:none;">Pesanan Saya</a></li>
+                    <li><a href="login.html" id="authNavLink">Masuk</a></li>
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <div class="cart-container" id="cartBtn">
+                    <span class="icon">&#128722;</span>
+                    <span id="cartBadge" class="badge">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Checkout</h2>
+
+        <div class="checkout-wrapper">
+            <div class="checkout-form-box">
+                <form id="checkoutForm" novalidate>
+                    <h3 style="margin-bottom:20px;">Informasi Pengiriman</h3>
+
+                    <div class="form-group">
+                        <label for="fullName">Nama Lengkap</label>
+                        <input type="text" id="fullName" name="fullName" placeholder="Nama penerima">
+                        <span class="error-text" id="err_fullName"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="email@contoh.com">
+                        <span class="error-text" id="err_email"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">No. Telepon</label>
+                        <input type="text" id="phone" name="phone" placeholder="08xxxxxxxxxx">
+                        <span class="error-text" id="err_phone"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Alamat Lengkap</label>
+                        <textarea id="address" name="address" rows="3" placeholder="Nama jalan, nomor rumah, kota, kode pos"></textarea>
+                        <span class="error-text" id="err_address"></span>
+                    </div>
+
+                    <h3 style="margin: 25px 0 10px;">Metode Pembayaran</h3>
+                    <p style="font-size:13px; color:#777; margin-bottom:10px;">
+                        Simulasi payment gateway (dummy) — terintegrasi dengan Midtrans.
+                    </p>
+                    <div class="payment-methods">
+                        <label><input type="radio" name="payment" value="midtrans" checked onchange="toggleQrisDisplay()"> Midtrans (VA/QRIS)</label>
+                        <label><input type="radio" name="payment" value="cod" onchange="toggleQrisDisplay()"> Bayar di Tempat (COD)</label>
+                    </div>
+
+                    <div id="qrisDisplay" class="qris-box">
+                        <p class="qris-label">Scan QRIS berikut untuk membayar (VA/QRIS):</p>
+                        <img src="images/qris-neostore.jpg" alt="QRIS NeoStore" class="qris-img">
+                        <p class="qris-caption">NEOALIASTORE — NMID: ID1026546023890</p>
+                    </div>
+
+                    <button type="submit" id="payBtn" class="btn-orange-large" style="width:100%;">Bayar Sekarang</button>
+                </form>
+
+                <div id="checkoutSuccess">
+                    <div class="icon-success">&#9989;</div>
+                    <h2>Pembayaran Berhasil!</h2>
+                    <p style="color:#777; margin: 10px 0 5px;">Terima kasih telah berbelanja di NeoStore. Pesanan Anda sedang diproses.</p>
+                    <p style="color:#999; font-size:13px; margin-bottom:20px;">No. Pesanan: <strong id="successOrderId">-</strong></p>
+                    <a href="products.html" class="btn-orange">Belanja Lagi</a>
+                    <a href="orders.html" class="btn-orange" style="background:var(--navy); margin-left:10px;">Lacak Pesanan</a>
+                </div>
+            </div>
+
+            <div class="checkout-summary-box">
+                <h3 style="margin-bottom:15px;">Ringkasan Pesanan</h3>
+                <div id="checkoutSummary"></div>
+                <div class="summary-totals">
+                    <div><span>Subtotal</span><span id="checkoutSubtotal">Rp 0</span></div>
+                    <div><span>Ongkos Kirim</span><span id="checkoutShipping">Rp 0</span></div>
+                    <div class="grand-total"><span>Total</span><span id="checkoutTotal">Rp 0</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-clean">
+            <div class="footer-brand">
+                <div class="logo">Neo<span>Store</span></div>
+                <p>Destinasi terpercaya untuk produk skincare premium. Kami hadir untuk membantu Anda meraih kulit sehat dan glowing setiap hari.</p>
+            </div>
+            <div class="footer-contact">
+                <div class="contact-item"><span>&#128205;</span> Jl. Kecantikan No. 123, Bandung</div>
+                <div class="contact-item"><span>&#128222;</span> 0896-8830-****</div>
+                <div class="contact-item"><span>&#9993;&#65039;</span> support@neostore.id</div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NeoStore Official. Hak Cipta Dilindungi.</p>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div id="cartItems" class="cart-body"></div>
+            <div class="modal-footer">
+                <div class="total-info">Total: <span id="cartTotal">Rp 0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Produk ditambahkan!</div>
+    <script src="js/script.js"></script>
+    <script>
+        function toggleQrisDisplay() {
+            const selected = document.querySelector('input[name="payment"]:checked')?.value;
+            const qrisBox = document.getElementById('qrisDisplay');
+            if (!qrisBox) return;
+            qrisBox.style.display = (selected === 'midtrans') ? 'block' : 'none';
+        }
+        document.addEventListener('DOMContentLoaded', toggleQrisDisplay);
+    </script>
+</body>
+</html>
